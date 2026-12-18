@@ -10,6 +10,9 @@ struct WorkoutView: View {
     @State private var offset: CGSize = .zero
     @State private var isFlinging = false
     @State private var confirmExit = false
+    @State private var startDate = Date()
+    @State private var finishDate: Date?
+    @State private var completed: [WorkoutTask] = []
 
     /// Rightward distance (points) after which a release counts as a swipe.
     private let swipeThreshold: CGFloat = 110
@@ -21,14 +24,18 @@ struct WorkoutView: View {
         ZStack {
             GymBackground()
 
-            VStack(spacing: 16) {
-                header
-                cardStack
-                    .frame(maxHeight: .infinity)
-                prompt
+            if deck.current == nil {
+                RecapView(summary: summary, onShuffleAgain: restart, onExit: onExit)
+            } else {
+                VStack(spacing: 16) {
+                    header
+                    cardStack
+                        .frame(maxHeight: .infinity)
+                    prompt
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 8)
         }
         .tint(.white)
         .confirmationDialog("End this workout?", isPresented: $confirmExit, titleVisibility: .visible) {
@@ -47,7 +54,7 @@ struct WorkoutView: View {
                     .foregroundStyle(.white.opacity(0.8))
             }
             Spacer()
-            Text(deck.current == nil ? "Done" : "\(deck.position) / \(deck.total)")
+            Text("\(deck.position) / \(deck.total)")
                 .font(.headline.monospacedDigit())
                 .foregroundStyle(.white.opacity(0.85))
             Spacer()
@@ -69,27 +76,20 @@ struct WorkoutView: View {
                     .offset(offset)
                     .rotationEffect(.degrees(Double(offset.width) / 20))
                     .gesture(swipeGesture)
-            } else {
-                finishedView
             }
         }
         .padding(.horizontal, 16)
     }
 
-    private var finishedView: some View {
-        VStack(spacing: 16) {
-            Text("Workout complete")
-                .font(.title.bold())
-                .foregroundStyle(.white)
-            Button("Shuffle again") { deck.shuffle() }
-                .buttonStyle(.borderedProminent)
-                .tint(.white)
-                .foregroundStyle(.black)
-                .controlSize(.large)
-            Button("Back to setup", action: onExit)
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-        }
+    private var summary: WorkoutSummary {
+        WorkoutSummary(duration: (finishDate ?? Date()).timeIntervalSince(startDate), tasks: completed)
+    }
+
+    private func restart() {
+        deck.shuffle()
+        completed = []
+        finishDate = nil
+        startDate = Date()
     }
 
     @ViewBuilder
@@ -153,7 +153,9 @@ struct WorkoutView: View {
             var transaction = Transaction()
             transaction.disablesAnimations = true
             withTransaction(transaction) {
+                if let card = deck.current { completed.append(config.task(for: card)) }
                 deck.advance()
+                if deck.current == nil { finishDate = Date() }
                 offset = .zero
                 isFlinging = false
             }

@@ -5,13 +5,16 @@ struct SetupView: View {
     let config: WorkoutConfig
     let onStart: () -> Void
 
+    /// Black and red suits alternate in the list.
+    private static let suitOrder: [Suit] = [.spades, .hearts, .clubs, .diamonds]
+
     private let faceRanks: [Rank] = [.jack, .queen, .king]
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(Suit.allCases, id: \.self) { suit in
+                    ForEach(Self.suitOrder, id: \.self) { suit in
                         suitRow(suit)
                     }
                 } header: {
