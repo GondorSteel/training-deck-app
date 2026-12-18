@@ -38,7 +38,9 @@ how many reps. Swipe the card away when you're done to reveal the next one.
    - **Face cards:** the special movement you assigned, with a fixed number of
      reps: **jack = 10, queen = 11, king = 12**.
 4. **Do the work, then swipe the card to the right** to move to the next one.
-5. Keep going until the deck is finished.
+5. Keep going until the deck is finished. A recap screen then shows the total
+   time and what you did per exercise, with a **Share** button that sends a
+   plain-text summary.
 
 ### Timed exercises
 
@@ -88,6 +90,7 @@ Your choices are saved on the device and reused next time you open the app.
 | `WorkoutConfig.swift` | Your saved choices and the rules that turn a card into a task |
 | `SetupView.swift` | Setup screen with a picker per suit and face card |
 | `WorkoutView.swift` | The deck, swipe gesture and exercise prompt |
+| `RecapView.swift`, `WorkoutSummary.swift` | End-of-workout recap and the totals behind it |
 | `ExerciseTimerView.swift` | Countdown for timed exercises |
 | `GymBackground.swift` | The rubber floor background |
 
