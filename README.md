@@ -5,6 +5,17 @@ shuffles a 52-card deck and shows it one card at a time, so you can train
 without carrying a physical deck. Each card tells you which exercise to do and
 how many reps. Swipe the card away when you're done to reveal the next one.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/setup.png" width="200" alt="Setup screen"><br><sub>Choose an exercise for each suit and face card</sub></td>
+    <td align="center"><img src="docs/screenshots/number-card.png" width="200" alt="Number card"><br><sub>Number card: the suit's exercise, the number is the reps</sub></td>
+    <td align="center"><img src="docs/screenshots/face-card.png" width="200" alt="Face card"><br><sub>Face card: your special movement, fixed reps</sub></td>
+    <td align="center"><img src="docs/screenshots/timed-exercise.png" width="200" alt="Timed exercise"><br><sub>Timed exercise: the number is seconds, with a timer</sub></td>
+  </tr>
+</table>
+
 ## How a workout works
 
 1. **Assign an exercise to each suit.** Every suit belongs to an exercise group
@@ -60,9 +71,30 @@ Your choices are saved on the device and reused next time you open the app.
 ## The app
 
 - Standard 52-card deck, shuffled every time you start a workout.
-- Cards are drawn in SwiftUI with no image assets.
+- Suits, ranks and pip layouts are drawn in code with SwiftUI. A semi-transparent
+  paper texture sits on top of each card face.
+- A dark rubber gym floor texture is the background of every screen, with
+  overlays and dark boxes behind small text so it stays readable.
 - Shows your position in the deck (for example 12 / 52) and a haptic on each swipe.
-- Built with SwiftUI for iOS 18.6 and later.
+- Built with SwiftUI for iOS 18.6 and later. The app always uses the dark appearance.
+
+### Project layout
+
+| File | Purpose |
+| ---- | ------- |
+| `Card.swift`, `Deck.swift` | Suits, ranks, the shuffled 52-card deck |
+| `CardView.swift` | Draws a card face: indices, pips, face-card art, paper texture |
+| `Exercise.swift` | Exercise groups, the exercise catalog and special movements |
+| `WorkoutConfig.swift` | Your saved choices and the rules that turn a card into a task |
+| `SetupView.swift` | Setup screen with a picker per suit and face card |
+| `WorkoutView.swift` | The deck, swipe gesture and exercise prompt |
+| `ExerciseTimerView.swift` | Countdown for timed exercises |
+| `GymBackground.swift` | The rubber floor background |
+
+### Textures
+
+The two textures in `Assets.xcassets` (`GymFloor` and `CardPaper`) were generated
+with Gemini and are tiled at 3x. They can be swapped for any seamless image.
 
 ## Running it
 
