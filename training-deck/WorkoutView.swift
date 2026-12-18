@@ -100,18 +100,22 @@ struct WorkoutView: View {
                 Text(task.exercise.name)
                     .font(.title2.bold())
                 Text(task.amountText)
-                    .font(.title3)
+                    .font(.title3.weight(.semibold))
                 if task.exercise.unit == .seconds {
                     ExerciseTimerView(seconds: task.amount)
                         .id(current.id)
                         .padding(.top, 4)
                 }
                 Text("Swipe the card right when you're done")
-                    .font(.caption)
-                    .opacity(0.7)
+                    .font(.footnote.weight(.semibold))
+                    .opacity(0.9)
                     .padding(.top, 4)
             }
             .foregroundStyle(.white)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity)
+            .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 16))
             .frame(maxWidth: .infinity, minHeight: 150, alignment: .top)
         } else {
             Color.clear.frame(height: 150)

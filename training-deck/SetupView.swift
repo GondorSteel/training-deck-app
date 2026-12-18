@@ -46,7 +46,7 @@ struct SetupView: View {
     /// Headers sit on a dark pill so the rubber flecks don't cut through the text.
     private func sectionHeader(_ text: String) -> some View {
         Text(text)
-            .font(.subheadline.weight(.semibold))
+            .font(.subheadline.weight(.heavy))
             .textCase(nil)
             .foregroundStyle(.white)
             .readableOnTexture()
@@ -71,6 +71,7 @@ struct SetupView: View {
             }
             .pickerStyle(.menu)
             .labelsHidden()
+            .tint(.white)
         }
     }
 
@@ -94,6 +95,7 @@ struct SetupView: View {
             }
             .pickerStyle(.menu)
             .labelsHidden()
+            .tint(.white)
         }
     }
 }
