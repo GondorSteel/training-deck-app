@@ -19,8 +19,7 @@ struct WorkoutView: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.05, green: 0.35, blue: 0.20)
-                .ignoresSafeArea()
+            GymBackground()
 
             VStack(spacing: 16) {
                 header

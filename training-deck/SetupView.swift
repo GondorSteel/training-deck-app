@@ -30,6 +30,8 @@ struct SetupView: View {
                     Text("Each face card has a fixed number of reps.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(GymBackground())
             .navigationTitle("Training Deck")
             .safeAreaInset(edge: .bottom) {
                 Button(action: onStart) {
