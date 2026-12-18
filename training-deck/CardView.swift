@@ -11,6 +11,13 @@ struct CardView: View {
                 RoundedRectangle(cornerRadius: w * 0.07)
                     .fill(Color.white)
                     .shadow(color: .black.opacity(0.25), radius: 8, x: 0, y: 4)
+                // Paper texture: semi-transparent, multiplied over the white card base.
+                // The suits and ranks are drawn on top, so they stay crisp.
+                Image("CardPaper")
+                    .resizable(resizingMode: .tile)
+                    .blendMode(.multiply)
+                    .opacity(0.85)
+                    .clipShape(RoundedRectangle(cornerRadius: w * 0.07))
                 RoundedRectangle(cornerRadius: w * 0.07)
                     .strokeBorder(Color.black.opacity(0.15), lineWidth: 1)
 

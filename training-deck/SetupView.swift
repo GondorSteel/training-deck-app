@@ -15,9 +15,7 @@ struct SetupView: View {
                         suitRow(suit)
                     }
                 } header: {
-                    Text("Suits")
-                } footer: {
-                    Text("The card number is the amount. Aces count as 1. For timed exercises the number is seconds.")
+                    sectionHeader("Suits")
                 }
 
                 Section {
@@ -25,11 +23,11 @@ struct SetupView: View {
                         faceRow(rank)
                     }
                 } header: {
-                    Text("Face cards")
-                } footer: {
-                    Text("Each face card has a fixed number of reps.")
+                    sectionHeader("Face cards")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(GymBackground(overlayOpacity: 0.7))
             .navigationTitle("Training Deck")
             .safeAreaInset(edge: .bottom) {
                 Button(action: onStart) {
@@ -43,6 +41,15 @@ struct SetupView: View {
                 .background(.bar)
             }
         }
+    }
+
+    /// Headers sit on a dark pill so the rubber flecks don't cut through the text.
+    private func sectionHeader(_ text: String) -> some View {
+        Text(text)
+            .font(.subheadline.weight(.heavy))
+            .textCase(nil)
+            .foregroundStyle(.white)
+            .readableOnTexture()
     }
 
     private func suitRow(_ suit: Suit) -> some View {
@@ -64,6 +71,7 @@ struct SetupView: View {
             }
             .pickerStyle(.menu)
             .labelsHidden()
+            .tint(.white)
         }
     }
 
@@ -74,7 +82,7 @@ struct SetupView: View {
                     .font(.headline)
                 Text("\(rank.faceReps ?? 0) reps")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.85))
             }
             Spacer()
             Picker("Movement", selection: Binding(
@@ -87,6 +95,7 @@ struct SetupView: View {
             }
             .pickerStyle(.menu)
             .labelsHidden()
+            .tint(.white)
         }
     }
 }
