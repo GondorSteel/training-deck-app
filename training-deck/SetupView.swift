@@ -16,8 +16,6 @@ struct SetupView: View {
                     }
                 } header: {
                     sectionHeader("Suits")
-                } footer: {
-                    sectionFooter("The card number is the amount. Aces count as 1. For timed exercises the number is seconds.")
                 }
 
                 Section {
@@ -26,8 +24,6 @@ struct SetupView: View {
                     }
                 } header: {
                     sectionHeader("Face cards")
-                } footer: {
-                    sectionFooter("Each face card has a fixed number of reps.")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -47,19 +43,12 @@ struct SetupView: View {
         }
     }
 
-    /// Headers and footers sit on a dark pill so the rubber flecks don't cut through the text.
+    /// Headers sit on a dark pill so the rubber flecks don't cut through the text.
     private func sectionHeader(_ text: String) -> some View {
         Text(text)
             .font(.subheadline.weight(.semibold))
             .textCase(nil)
             .foregroundStyle(.white)
-            .readableOnTexture()
-    }
-
-    private func sectionFooter(_ text: String) -> some View {
-        Text(text)
-            .font(.footnote)
-            .foregroundStyle(.white.opacity(0.9))
             .readableOnTexture()
     }
 
